@@ -136,6 +136,6 @@ Caddy слушает 8080/8443 внутри контейнера; снаружи
 
 ### GitHub Pages
 
-Публикация выполняется workflow `.github/workflows/pages.yml` при push в `main` или вручную через Actions. В Settings → Pages выберите Source → GitHub Actions. Адрес проекта: https://kuqmua.github.io/realtor_website/.
+Публикация выполняется workflow `.github/workflows/pages.yml` при push в `main` или вручную через Actions. В Settings → Pages выберите Source → GitHub Actions. После публикации актуальный URL появится в Settings → Pages.
 
-Workflow получает путь и адрес сайта из настройки Pages; локальная и Docker-сборки используют корень `/`. Для локальной сборки под Pages: `PAGES_BASE_PATH=/realtor_website/ PAGES_SITE_URL=https://kuqmua.github.io/realtor_website npm run build`. Пока данные сайта не согласованы полностью (`approved: false`), запрет индексации сохраняется.
+Workflow получает путь и адрес сайта из настройки Pages; локальная и Docker-сборки используют корень `/`. Пример локальной сборки под Pages для проекта `elena_realtor2`: `PAGES_BASE_PATH=/elena_realtor2/ PAGES_SITE_URL=https://levoshina.github.io/elena_realtor2 npm run build`. Пока данные сайта не согласованы полностью (`approved: false`), запрет индексации сохраняется.
