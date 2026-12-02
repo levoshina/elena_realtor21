@@ -1,0 +1,311 @@
+/* A consistent editorial layout for the three primary service sections. */
+.service-section {
+  padding-block: 64px;
+  background: #f4f5ee;
+}
+.service-section:nth-of-type(even) {
+  background: #e9eee2;
+}
+.service-section + .service-section {
+  border-top: 0;
+}
+.service-section .service-heading {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-height: 350px;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #1e4438;
+}
+.service-section .service-overview {
+  position: relative;
+  z-index: 2;
+  width: 58%;
+  padding: 38px;
+}
+.service-section .service-chapter {
+  padding: 0;
+  gap: 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #d2dfc5;
+  font-size: 0.65rem;
+  letter-spacing: 0.13em;
+}
+.service-section .service-overview h2 {
+  margin: 24px 0 18px;
+  color: #fffdf4;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  line-height: 1.14;
+}
+.service-section .service-overview .service-subtitle {
+  color: #e0e9c6;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.service-section .service-overview > p {
+  color: #e0e7d9;
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+.service-section .service-overview > p:last-child {
+  margin-bottom: 0;
+}
+.service-section .service-scene {
+  position: absolute;
+  inset: 0 0 0 42%;
+  z-index: 0;
+  border: 0;
+  border-radius: 0;
+}
+.service-section .service-scene picture,
+.service-section .service-scene img {
+  width: 100%;
+  height: 100%;
+}
+.service-section .service-scene img {
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+.service-section .service-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #1e4438 0%,
+    rgba(30, 68, 56, 0.75) 15%,
+    rgba(30, 68, 56, 0.06) 62%
+  );
+}
+.service-section .service-content {
+  margin-top: 24px;
+}
+
+.service-section .service-topics--purchase {
+  margin-top: 28px;
+}
+.service-section .service-topics--purchase .topics-main {
+  padding: 0 0 20px;
+  border: 0;
+}
+.service-section .service-topics--purchase .topics-label {
+  font-size: 1.35rem;
+  margin-bottom: 18px;
+}
+.service-section .service-topics--purchase .topic-list li {
+  padding: 20px 16px;
+  gap: 18px;
+  background: #dfe8d5;
+  border: 0;
+  border-radius: 16px;
+  font-size: 0.8rem;
+}
+.service-section .service-topics--purchase .topic-icon {
+  width: 44px;
+  height: 44px;
+  background: #f7faf0;
+  border-radius: 14px;
+}
+.service-section .service-topics--purchase .topic-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.service-section .topics-notes {
+  background: transparent;
+  padding: 0;
+  font-size: 0.8rem;
+}
+.service-section .service-topics--purchase .topics-notes {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 22px);
+  padding: clamp(14px, 2vw, 20px) clamp(16px, 3vw, 28px);
+  border: 1px solid #cbd8c2;
+  border-radius: 16px;
+  background: #fafbf5;
+  color: #23483e;
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  font-weight: 600;
+}
+.service-topics--purchase .topics-notes svg {
+  box-sizing: content-box;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 9px;
+  border-radius: 12px;
+  background: #e5eddc;
+}
+.service-topics--purchase .topics-notes p {
+  text-wrap: pretty;
+}
+/* Mortgage: a four-stage path with a separate panel for financing questions. */
+.service-section .service-content--mortgage > .service-points {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.service-section .service-content--mortgage .service-points > div {
+  padding: 74px 22px 24px;
+  border: 1px solid #d2ddc8;
+  border-radius: 18px;
+  background: #fffdf8;
+  min-width: 0;
+}
+.service-section .service-content--mortgage .service-points > div::before {
+  display: none;
+}
+.service-section .mortgage-step {
+  top: 22px;
+  left: 22px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  font: 0.75rem var(--font-body);
+}
+.service-section .service-content--mortgage .service-points h3 {
+  font-size: 1.2rem;
+}
+.service-section .service-content--mortgage .service-points ul {
+  padding-left: 0;
+  margin-top: 16px;
+  font-size: 0.82rem;
+}
+.service-section .service-topics--mortgage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  padding: 28px;
+  margin-top: 22px;
+  border: 1px solid #c6d4b9;
+  border-radius: 20px;
+  background: #eef3e6;
+}
+.service-section .service-topics--mortgage .topics-label {
+  font-size: 1.35rem;
+  margin-bottom: 14px;
+}
+.service-section .service-topics--mortgage .topic-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.service-section .service-topics--mortgage .topic-list li {
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.83rem;
+}
+.service-section .service-topics--mortgage .topic-list li + li {
+  border-top: 1px solid #d1ddc5;
+}
+.service-section .service-topics--mortgage .topics-notes {
+  padding: 0 0 0 28px;
+  border-left: 1px solid #c8d6bb;
+  font-size: 0.82rem;
+  align-self: center;
+}
+.service-section .bank-decision {
+  padding: 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #e0e9d5;
+}
+.service-section .bank-decision-label {
+  font-size: 0.61rem;
+}
+
+/* Insurance categories */
+.service-section .service-content--insurance .service-points {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.service-section .service-content--insurance .service-points > div {
+  padding: 28px;
+  border: 1px solid #d2ddc8;
+  border-radius: 18px;
+  background: #fffdf8;
+}
+.service-section .service-content--insurance .detail-icon {
+  width: 40px;
+  height: 40px;
+  background: #e3ecd9;
+  border-radius: 12px;
+}
+.service-section .service-content--insurance .service-points h3 {
+  font-size: 1.35rem;
+}
+.service-section .service-content--insurance .service-points ul {
+  padding-left: 0;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 1000px) {
+  .service-section .service-overview {
+    width: 65%;
+    padding: 30px;
+  }
+  .service-section .service-content--mortgage > .service-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .service-section {
+    padding-block: 40px;
+  }
+  .service-section .service-heading {
+    min-height: 0;
+    border-radius: 20px;
+  }
+  .service-section .service-overview {
+    width: 100%;
+    padding: 26px 22px;
+  }
+  .service-section .service-overview h2 {
+    margin-top: 18px;
+    font-size: 1.9rem;
+  }
+  .service-section .service-scene {
+    position: relative;
+    inset: auto;
+    height: 190px;
+    width: 100%;
+  }
+  .service-section .service-scene::after {
+    background: linear-gradient(180deg, #1e4438, rgba(30, 68, 56, 0) 40%);
+  }
+  .service-section .service-content--insurance .service-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .service-section .service-topics--purchase .topic-list li {
+    padding: 14px 16px;
+    gap: 14px;
+  }
+  .service-section .service-topics--mortgage {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 20px;
+    gap: 22px;
+  }
+  .service-section .service-topics--mortgage .topics-notes {
+    padding: 20px 0 0;
+    border-left: 0;
+    border-top: 1px solid #c8d6bb;
+  }
+  .service-section .service-content--insurance .service-points > div {
+    padding: 24px 20px;
+  }
+}
+@media (max-width: 600px) {
+  .service-section .service-content--mortgage > .service-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .service-section .service-content--mortgage .service-points > div {
+    padding: 22px 20px 22px 74px;
+  }
+  .service-section .mortgage-step {
+    top: 22px;
+    left: 20px;
+  }
+}
