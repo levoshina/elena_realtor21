@@ -81,7 +81,10 @@ test("requires phone and restricts messenger schemes and domains", () => {
   assert.doesNotThrow(() => validateSite(site));
 });
 test("demo cannot pass public release gate", () =>
-  assert.throws(() => validateSite(site, true), /Публикация заблокирована/));
+  assert.throws(
+    () => validateSite({ ...site, approved: false }, true),
+    /Публикация заблокирована/,
+  ));
 
 test("approved flag cannot publish known test contacts", () =>
   assert.throws(
@@ -92,6 +95,7 @@ test("approved flag cannot publish known test contacts", () =>
           approved: true,
           directContactsApproved: true,
           origin: "https://real-domain.ru",
+          phone: "+79990000000",
         },
         true,
         valid.images[0],

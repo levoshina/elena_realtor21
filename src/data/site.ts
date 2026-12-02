@@ -6,7 +6,7 @@ export const site = {
   locality: "Чебоксары",
   title: "Риелтор в Чебоксарах — Елена Левошина",
   description:
-    "Личная помощь с покупкой и продажей недвижимости, одобрением ипотеки, сопровождением сделки и страхованием. Чебоксары, Новочебоксарск и Чувашия.",
+    "Покупка и продажа квартир в Чебоксарах и Чувашии, подбор новостроек, сопровождение сделок и помощь с ипотекой. Первая консультация бесплатно.",
   // Контакты, предоставленные владельцем сайта.
   phone: "+79379520337",
   phoneDisplay: "+7 (937) 952-03-37",
@@ -20,8 +20,8 @@ export const site = {
     { name: "Telegram", url: "https://t.me/Elena_rieltor21" },
     { name: "VK", url: "https://vk.ru/elena30091981" },
   ] as { name: string; url: string }[],
-  origin: "https://realtor.example.invalid",
-  approved: false,
-  directContactsApproved: false,
+  origin: "https://levoshina.github.io/elena_realtor21",
+  approved: true,
+  directContactsApproved: true,
   hours: "Звонки с 10:00 до 20:00 по московскому времени",
 };

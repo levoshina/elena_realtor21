@@ -17,23 +17,22 @@ export function Hero() {
         <div className="hero-copy">
           <div className="hero-headline">
             <div className="hero-introduction">
-              <p className="intro-label">Ваш частный риелтор</p>
+              <p className="intro-label">Частный риелтор в Чебоксарах</p>
               <h1 id="hero-title" className="intro-name">
                 {site.shortName}
               </h1>
             </div>
             <p className="hero-experience">
-              Я эксперт по недвижимости и уже <strong>более 20 лет</strong>{" "}
-              специализируюсь на сделках с недвижимостью
+              <strong>Более 20 лет</strong> работаю со сделками с недвижимостью.
             </p>
           </div>
           <div className="hero-contact-card">
             <div className="hero-message">
               <p className="hero-invitation">
-                Планируете продажу/покупку квартиры или загородной недвижимости?
+                Помогу продать или купить квартиру или дом.
               </p>
               <p className="hero-callout">
-                Вы попали по адресу! <strong>Звоните!!!</strong>
+                <strong>Первая консультация бесплатно.</strong>
               </p>
             </div>
             <ContactLinks showPhone showMessengerLabel={false} />

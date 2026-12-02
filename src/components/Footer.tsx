@@ -4,7 +4,7 @@ export function Footer() {
     <footer className="footer container">
       <div className="footer-identity">
         <p className="footer-meta">
-          <span>© {new Date().getFullYear()}</span>
+          <span>©</span>
           <span>{site.profession} · Левошина Е.С.</span>
         </p>
       </div>

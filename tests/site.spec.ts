@@ -162,32 +162,55 @@ test("responsive layouts", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 600 });
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
-test("no JavaScript fallback and static metadata", async ({
+test("services and contacts are present in the HTML without JavaScript", async ({
   browser,
   request,
 }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  });
   const page = await context.newPage();
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: site.name })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    site.shortName,
+  );
+  await expect(page.locator(".hero")).toContainText(
+    "Частный риелтор в Чебоксарах",
+  );
+  await expect(page.locator("#purchase")).toContainText("Продажа недвижимости");
+  await expect(page.locator("#mortgage")).toContainText("решение об одобрении");
   await expect(
-    page.getByRole("link", { name: site.phoneDisplay }),
+    page.locator("#contacts").getByRole("link", { name: site.phoneDisplay }),
   ).toHaveAttribute("href", `tel:${site.phone}`);
   await expect(page).toHaveTitle(site.title);
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: "Контакты" })
+    .click();
+  await expect(page).toHaveURL(/#contacts$/);
+  const portrait = page.locator(".hero .portrait");
+  await expect(portrait).toBeVisible();
+  await expect
+    .poll(() =>
+      portrait.evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
+    .toBeGreaterThan(0);
   await context.close();
+
   const response = await request.get("/");
   const html = await response.text();
   expect(html).toContain(site.approved ? "index, follow" : "noindex, nofollow");
-  const robots = await request.get("/robots.txt");
-  expect(await robots.text()).toContain(
-    site.approved ? "Allow: /" : "Disallow: /",
-  );
+  expect(await (await request.get("/robots.txt")).text()).toContain("Allow: /");
   if (site.approved) {
+    const canonical = `${site.origin.replace(/\/+$/, "")}/`;
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.status()).toBe(200);
-    expect(await sitemap.text()).toContain(`<loc>${site.origin}/</loc>`);
+    expect(await sitemap.text()).toContain(`<loc>${canonical}</loc>`);
+    expect(html).toContain(`rel="canonical" href="${canonical}"`);
+  } else {
+    expect(html).not.toContain(".invalid");
   }
-  expect(html).toContain(`href="${site.origin}/"`);
 });
 
 test("large text, long content, keyboard skip link and reduced motion", async ({

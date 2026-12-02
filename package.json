@@ -12,7 +12,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build": "npm run assets && npm run check && vite build",
+    "build": "npm run assets && npm run check && tsx scripts/build-site.ts",
     "build:release": "tsx scripts/validate-content.ts --release && npm run build",
     "preview": "vite preview --host 127.0.0.1",
     "test:e2e": "playwright test",

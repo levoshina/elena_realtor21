@@ -2,6 +2,7 @@ import { existsSync, statSync } from "node:fs";
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 import { site } from "../src/data/site.ts";
+import { getSiteUrl } from "../src/data/metadata.ts";
 // Content module uses Vite asset imports; inspect it through the Vite loader below.
 import { createServer } from "vite";
 import type { Property, PropertyImage } from "../src/types/content.ts";
@@ -152,13 +153,7 @@ export function validateSite(
       data.messengers.some((m) => /example[-_]demo|example-demo/.test(m.url))
     )
       throw Error("Замените тестовые контакты перед публикацией");
-    const u = new URL(data.origin);
-    if (
-      u.protocol !== "https:" ||
-      u.origin !== data.origin ||
-      u.hostname.endsWith(".invalid")
-    )
-      throw Error("Нужен production origin");
+    getSiteUrl(process.env.PAGES_SITE_URL || data.origin);
   }
 }
 const server = await createServer({
