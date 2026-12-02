@@ -1,42 +1,31 @@
-import { useRef, useState } from "react";
 import { site } from "../data/site";
+
 export function Header() {
-  const [open, setOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
   return (
-    <header
-      className="header container"
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
-          setOpen(false);
-          menuButton.current?.focus();
-        }
-      }}
-    >
+    <header className="header container">
       <a className="brand" href="#top">
         <span className="brand-copy">
           <span className="brand-name">{site.profession}</span>
         </span>
       </a>
       <button
-        ref={menuButton}
-        className={open ? "menu-toggle is-open" : "menu-toggle"}
-        aria-expanded={open}
+        type="button"
+        className="menu-toggle"
+        aria-expanded="false"
         aria-controls="navigation"
-        onClick={() => setOpen(!open)}
+        aria-label="Меню"
       >
         <span className="menu-symbol" aria-hidden="true">
           <span />
           <span />
         </span>
         <span className="menu-caption" aria-hidden="true">
-          {open ? "Закрыть" : "Меню"}
+          Меню
         </span>
-        <span className="sr-only">{open ? "Закрыть меню" : "Меню"}</span>
       </button>
       <nav
         id="navigation"
-        className={open ? "navigation open" : "navigation"}
+        className="navigation"
         aria-label="Основная навигация"
       >
         {[
@@ -45,7 +34,7 @@ export function Header() {
           ["insurance", "Страхование"],
           ["contacts", "Контакты"],
         ].map(([id, label]) => (
-          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+          <a key={id} href={`#${id}`}>
             {label}
             <span className="nav-arrow" aria-hidden="true">
               ↗

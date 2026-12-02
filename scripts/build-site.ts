@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -22,6 +22,10 @@ try {
     ssr: { noExternal: true },
   });
 
+  // Image imports are referenced by the pre-rendered HTML.
+  await cp(join(serverDir, "assets"), join(outDir, "assets"), {
+    recursive: true,
+  });
   const { renderPage } = await import(
     pathToFileURL(join(serverDir, "entry-server.mjs")).href
   );

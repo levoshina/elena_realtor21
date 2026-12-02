@@ -64,7 +64,7 @@ export function Hero() {
               <ResponsiveImage
                 className="portrait"
                 image={portrait}
-                sizes="(max-width: 700px) min(344px, calc(100vw - 36px)), (max-width: 1050px) max(500px, 62vw), (max-width: 1250px) 62vw, 740px"
+                sizes="(max-width: 700px) min(344px, calc(100vw - 36px), max(220px, 29svh)), (max-width: 1050px) max(500px, 62vw), (max-width: 1250px) 62vw, 740px"
                 priority
               />
             ) : (
