@@ -17,7 +17,7 @@ export function Hero() {
         <div className="hero-copy">
           <div className="hero-headline">
             <div className="hero-introduction">
-              <p className="intro-label">Частный риелтор в Чебоксарах</p>
+              <p className="intro-label">Частный риелтор</p>
               <h1 id="hero-title" className="intro-name">
                 {site.shortName}
               </h1>

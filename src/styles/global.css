@@ -11,6 +11,8 @@
   --muted: #57675d;
   --line: #d7ddd2;
   --cream: #efeee5;
+  --section-inset: 64px;
+  --section-content-gap: 24px;
 }
 * {
   box-sizing: border-box;
@@ -289,7 +291,7 @@ summary:focus-visible {
   object-position: center 35%;
 }
 .section {
-  padding-block: 85px;
+  padding-block: var(--section-inset);
   scroll-margin-top: 20px;
 }
 .services {
@@ -629,8 +631,9 @@ h3 {
     width: min(100%, 420px);
     justify-self: center;
   }
-  .section {
-    padding-block: 55px;
+  :root {
+    --section-inset: 40px;
+    --section-content-gap: 20px;
   }
   .section-heading {
     display: block;
@@ -1807,7 +1810,6 @@ h4 {
 .contacts-grid {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 7%;
-  align-items: center;
 }
 .contacts-intro h2 {
   font-size: clamp(2.2rem, 3.5vw, 3.3rem);
@@ -2491,6 +2493,7 @@ h4 {
 }
 .hero-section {
   min-height: calc(100svh - var(--header-min-height));
+  margin-block-end: var(--section-inset);
 }
 .hero-section > .hero {
   min-height: inherit;
@@ -2637,7 +2640,7 @@ h4 {
 
 /* Client groups form part of the contact invitation. */
 .contacts-grid {
-  row-gap: 40px;
+  row-gap: var(--section-content-gap);
 }
 .contact-audience {
   grid-column: 1 / -1;
