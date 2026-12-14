@@ -1,4 +1,4 @@
-// Generated from a local photograph. Original metadata is not copied.
+// Generated illustration of Russian residential real estate.
 import jpeg480 from "./480.jpg";
 import jpeg800 from "./800.jpg";
 import jpeg1200 from "./1200.jpg";
@@ -10,7 +10,7 @@ import avif800 from "./800.avif";
 import avif1200 from "./1200.avif";
 export default {
   src: jpeg1200,
-  alt: "Светлый вход в дом с деревянной дверью и зеленью",
+  alt: "Кирпичный частный дом со скатной крышей и аккуратным участком",
   width: 1200,
   height: 800,
   srcSet: [jpeg480 + " 480w", jpeg800 + " 800w", jpeg1200 + " 1200w"].join(

@@ -10,7 +10,7 @@ import avif800 from "./800.avif";
 import avif1200 from "./1200.avif";
 export default {
   src: jpeg1200,
-  alt: "Светлая гостиная с обеденной зоной",
+  alt: "Обеденная зона со светлой отделкой и деревянной мебелью",
   width: 1200,
   height: 800,
   srcSet: [jpeg480 + " 480w", jpeg800 + " 800w", jpeg1200 + " 1200w"].join(
