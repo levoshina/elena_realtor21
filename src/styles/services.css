@@ -91,6 +91,10 @@
   border: 0;
 }
 .service-section .service-topics--purchase .topics-label {
+  width: fit-content;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: #f5f7ef;
   font-size: 1.35rem;
   margin-bottom: 18px;
 }
@@ -270,6 +274,9 @@
   }
   .service-section .service-scene::after {
     background: linear-gradient(180deg, #1e4438, rgba(30, 68, 56, 0) 40%);
+  }
+  #insurance .service-scene {
+    height: max(190px, 55vw);
   }
   .service-section .service-content--insurance .service-points {
     grid-template-columns: minmax(0, 1fr);

@@ -14,6 +14,7 @@ test("all information stays on one page during section navigation", async ({
   const pageAddress = new URL(page.url());
   for (const section of [
     ".hero",
+    "#process",
     "#purchase",
     "#mortgage",
     "#insurance",
@@ -24,7 +25,6 @@ test("all information stays on one page during section navigation", async ({
   await expect(page.locator("#mortgage")).toContainText(
     "материнского капитала",
   );
-  await expect(page.locator("#contacts")).toContainText("частичная предоплата");
   for (const [name, target] of [
     ["Покупка/Продажа недвижимости", "purchase"],
     ["Одобрение ипотеки", "mortgage"],
@@ -40,8 +40,8 @@ test("all information stays on one page during section navigation", async ({
     expect(new URL(page.url()).pathname).toBe(pageAddress.pathname);
     expect(new URL(page.url()).hash).toBe(`#${target}`);
   }
-  await page.getByRole("link", { name: "В начало ↑" }).click();
-  await expect(page.locator("header")).toBeInViewport();
+  await page.locator('header a[href="#top"]').click();
+  await expect(page.locator(".hero")).toBeInViewport();
   expect(documents).toHaveLength(1);
 });
 test("content, anchors and contacts", async ({ page }) => {
@@ -68,7 +68,10 @@ test("content, anchors and contacts", async ({ page }) => {
   await expect(page.locator("body")).not.toContainText(
     /демонстрац|демо.?данн|тестов|здесь будет|ожидаем фотографию/i,
   );
-  await expect(page.locator(".service-overview h2")).toHaveText([
+  await expect(
+    page.locator(".process-heading h2, .service-overview h2"),
+  ).toHaveText([
+    "Как я работаю",
     "Покупка/Продажа недвижимости",
     "Одобрение ипотеки",
     "Страхование",
@@ -82,7 +85,9 @@ test("content, anchors and contacts", async ({ page }) => {
   await expect(page.locator("#purchase")).toContainText(
     "Можно обратиться за подбором, продажей или отдельным сопровождением сделки.",
   );
-  await expect(page.locator("#contacts")).toContainText("частичная предоплата");
+  await expect(page.locator("#contacts")).not.toContainText(
+    /Условия работы|частичная предоплата/,
+  );
   await page
     .getByRole("navigation")
     .getByRole("link", { name: "Одобрение ипотеки" })
@@ -121,25 +126,17 @@ test("content, anchors and contacts", async ({ page }) => {
     ).violations,
   ).toEqual([]);
 });
-test("mobile menu, keyboard and accessibility", async ({ page }) => {
+test("mobile header offers a direct call instead of the menu", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const toggle = page.getByRole("button", { name: /^(Меню|Закрыть меню)$/ });
-  await toggle.focus();
-  await page.keyboard.press("Enter");
-  await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  expect(
-    (
-      await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
-        .analyze()
-    ).violations,
-  ).toEqual([]);
-  await page
-    .getByRole("navigation")
-    .getByRole("link", { name: "Контакты" })
-    .click();
-  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  const header = page.getByRole("banner");
+  const phone = header.getByRole("link", { name: site.phoneDisplay });
+  await expect(phone).toBeVisible();
+  await expect(phone).toHaveAttribute("href", `tel:${site.phone}`);
+  await expect(header.getByRole("button")).toHaveCount(0);
+  await expect(header.getByRole("navigation")).toHaveCount(0);
   expect(
     (
       await new AxeBuilder({ page })
@@ -175,20 +172,17 @@ test("services and contacts are present in the HTML without JavaScript", async (
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     site.shortName,
   );
-  await expect(page.locator(".hero")).toContainText(
-    "Частный риелтор в Чебоксарах",
+  await expect(page.locator(".hero .intro-label")).toHaveText(
+    "Частный риелтор",
   );
+  await expect(page.locator("#process li")).toHaveCount(6);
   await expect(page.locator("#purchase")).toContainText("Продажа недвижимости");
   await expect(page.locator("#mortgage")).toContainText("решение об одобрении");
   await expect(
     page.locator("#contacts").getByRole("link", { name: site.phoneDisplay }),
   ).toHaveAttribute("href", `tel:${site.phone}`);
   await expect(page).toHaveTitle(site.title);
-  await page
-    .getByRole("navigation")
-    .getByRole("link", { name: "Контакты" })
-    .click();
-  await expect(page).toHaveURL(/#contacts$/);
+  await expect(page.locator(".header-phone")).toBeVisible();
   const portrait = page.locator(".hero .portrait");
   await expect(portrait).toBeVisible();
   await expect
@@ -280,9 +274,14 @@ test("thematic images load with responsive sources and a decorative background",
     .evaluateAll((images) =>
       images.map((image) => (image as HTMLImageElement).src),
     );
-  expect(editorialSources).toHaveLength(6);
+  expect(editorialSources).toHaveLength(7);
   expect(new Set(editorialSources).size).toBe(editorialSources.length);
-  await expect(page.locator(".section-background")).toHaveCount(1);
+  await expect(
+    page.locator("#contacts > .section-background img"),
+  ).toBeVisible();
+  await expect(
+    page.locator(".service-section > .section-background"),
+  ).toHaveCount(0);
   for (const background of await page.locator(".section-background").all()) {
     await expect(background).toHaveAttribute("aria-hidden", "true");
     await expect(background.locator("img")).toHaveAttribute("alt", "");
@@ -346,7 +345,7 @@ test("portrait stands flush with the bottom edge of the hero", async ({
   }
 });
 
-test("first service stays below the initial viewport", async ({ page }) => {
+test("work process stays below the initial viewport", async ({ page }) => {
   for (const [width, height] of [
     [390, 844],
     [768, 1024],
@@ -358,7 +357,7 @@ test("first service stays below the initial viewport", async ({ page }) => {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     const position = await page
-      .locator("#purchase")
+      .locator("#process")
       .evaluate((element) => element.getBoundingClientRect().top);
     expect(
       position,

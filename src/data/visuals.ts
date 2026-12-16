@@ -5,17 +5,18 @@ import coverageCity from "../assets/editorial/coverage-city/image";
 import audienceInterior from "../assets/editorial/audience-interior/image";
 import aboutWorkspace from "../assets/editorial/about-workspace/image";
 import heroResidence from "../assets/editorial/hero-residence/image";
+import sageKeys from "../assets/editorial/sage-keys/image";
 import architecture from "../assets/editorial/architecture/image";
 import mortgage from "../assets/editorial/mortgage/image";
-import protection from "../assets/editorial/protection/image";
+import insuredHome from "../assets/editorial/insured-home/image";
 import type { PropertyImage } from "../types/content";
 
 export const illustrations = {
   heroSkyline,
   architecture,
   mortgage,
-  protection,
   heroResidence,
+  sageKeys,
   aboutWorkspace,
   audienceInterior,
   coverageCity,
@@ -25,5 +26,5 @@ export const illustrations = {
 export const serviceVisuals: Record<string, PropertyImage> = {
   purchase: architecture,
   mortgage,
-  insurance: protection,
+  insurance: insuredHome,
 };

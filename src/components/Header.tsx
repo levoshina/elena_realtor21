@@ -8,21 +8,6 @@ export function Header() {
           <span className="brand-name">{site.profession}</span>
         </span>
       </a>
-      <button
-        type="button"
-        className="menu-toggle"
-        aria-expanded="false"
-        aria-controls="navigation"
-        aria-label="Меню"
-      >
-        <span className="menu-symbol" aria-hidden="true">
-          <span />
-          <span />
-        </span>
-        <span className="menu-caption" aria-hidden="true">
-          Меню
-        </span>
-      </button>
       <nav
         id="navigation"
         className="navigation"
@@ -36,9 +21,6 @@ export function Header() {
         ].map(([id, label]) => (
           <a key={id} href={`#${id}`}>
             {label}
-            <span className="nav-arrow" aria-hidden="true">
-              ↗
-            </span>
           </a>
         ))}
       </nav>
