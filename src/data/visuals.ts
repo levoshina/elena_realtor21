@@ -2,6 +2,7 @@ import heroSkyline from "../assets/editorial/hero-skyline/image";
 import contactsDoorway from "../assets/editorial/contacts-doorway/image";
 import termsAgreement from "../assets/editorial/terms-agreement/image";
 import coverageCity from "../assets/editorial/coverage-city/image";
+import pricing from "../assets/editorial/pricing/image";
 import audienceInterior from "../assets/editorial/audience-interior/image";
 import aboutWorkspace from "../assets/editorial/about-workspace/image";
 import heroResidence from "../assets/editorial/hero-residence/image";
@@ -20,6 +21,7 @@ export const illustrations = {
   aboutWorkspace,
   audienceInterior,
   coverageCity,
+  pricing,
   termsAgreement,
   contactsDoorway,
 };

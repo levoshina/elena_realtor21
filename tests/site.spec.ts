@@ -15,6 +15,7 @@ test("all information stays on one page during section navigation", async ({
   for (const section of [
     ".hero",
     "#process",
+    "#pricing",
     "#purchase",
     "#mortgage",
     "#insurance",
@@ -72,6 +73,7 @@ test("content, anchors and contacts", async ({ page }) => {
     page.locator(".process-heading h2, .service-overview h2"),
   ).toHaveText([
     "Как я работаю",
+    "Стоимость услуг",
     "Покупка/Продажа недвижимости",
     "Одобрение ипотеки",
     "Страхование",
@@ -265,7 +267,7 @@ test("thematic images load with responsive sources and a decorative background",
       ),
     )
     .toBe(true);
-  await expect(page.locator(".service-scene img")).toHaveCount(3);
+  await expect(page.locator(".service-scene img")).toHaveCount(4);
   // Each placement has its own photo; responsive variants may share a scene only within a picture.
   const editorialSources = await page
     .locator(
@@ -274,7 +276,7 @@ test("thematic images load with responsive sources and a decorative background",
     .evaluateAll((images) =>
       images.map((image) => (image as HTMLImageElement).src),
     );
-  expect(editorialSources).toHaveLength(7);
+  expect(editorialSources).toHaveLength(8);
   expect(new Set(editorialSources).size).toBe(editorialSources.length);
   await expect(
     page.locator("#contacts > .section-background img"),

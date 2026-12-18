@@ -1,6 +1,7 @@
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { WorkProcess } from "./components/WorkProcess";
+import { Pricing } from "./components/Pricing";
 import { Services } from "./components/Services";
 import { Contacts } from "./components/Contacts";
 import { Footer } from "./components/Footer";
@@ -16,6 +17,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <WorkProcess />
+        <Pricing />
         <Services />
         <Contacts />
       </main>
