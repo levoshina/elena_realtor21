@@ -6,7 +6,7 @@ export function Pricing() {
   return (
     <section
       id="pricing"
-      className="section pricing"
+      className="section pricing service-section"
       aria-labelledby="pricing-title"
     >
       <div className="container">
@@ -27,7 +27,7 @@ export function Pricing() {
           <div className="service-scene">
             <ResponsiveImage
               image={illustrations.pricing}
-              sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1248px) calc((100vw - 88px) / 2), 580px"
+              sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1248px) 58vw, 696px"
             />
           </div>
         </div>

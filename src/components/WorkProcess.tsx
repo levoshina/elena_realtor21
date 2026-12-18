@@ -43,26 +43,14 @@ export function WorkProcess() {
       aria-labelledby="process-title"
     >
       <div className="container">
-        <div className="process-heading">
-          <SectionBackground image={illustrations.sageKeys} />
-          <div className="process-ornament" aria-hidden="true">
-            <svg
-              width="48"
-              height="24"
-              viewBox="0 0 48 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="11" cy="12" r="9" />
-              <circle cx="9" cy="12" r="2.5" />
-              <path d="M20 12h25v6h-5v-3h-5v3h-4v-6" />
-            </svg>
+        <div className="process-heading service-heading">
+          <SectionBackground image={illustrations.processPlanner} />
+          <div className="service-overview">
+            <h2 id="process-title">Как я работаю</h2>
+            <p className="service-subtitle">
+              Шесть шагов от первой заявки до сделки
+            </p>
           </div>
-          <h2 id="process-title">Как я работаю</h2>
-          <p>Шесть шагов от первой заявки до сделки</p>
         </div>
         <ol className="work-steps" role="list">
           {steps.map(({ title, text, icon }, index) => (

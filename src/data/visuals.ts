@@ -6,9 +6,9 @@ import pricing from "../assets/editorial/pricing/image";
 import audienceInterior from "../assets/editorial/audience-interior/image";
 import aboutWorkspace from "../assets/editorial/about-workspace/image";
 import heroResidence from "../assets/editorial/hero-residence/image";
-import sageKeys from "../assets/editorial/sage-keys/image";
+import processPlanner from "../assets/editorial/process-planner/image";
 import architecture from "../assets/editorial/architecture/image";
-import mortgage from "../assets/editorial/mortgage/image";
+import mortgage from "../assets/editorial/mortgage-approval/image";
 import insuredHome from "../assets/editorial/insured-home/image";
 import type { PropertyImage } from "../types/content";
 
@@ -17,7 +17,7 @@ export const illustrations = {
   architecture,
   mortgage,
   heroResidence,
-  sageKeys,
+  processPlanner,
   aboutWorkspace,
   audienceInterior,
   coverageCity,
