@@ -107,8 +107,8 @@ export function Coverage() {
               </span>
               <div>
                 <span className="coverage-label">Лично</span>
-                <h3>Чебоксары и Чувашия</h3>
-                <p>Чебоксары, Новочебоксарск и Чувашия.</p>
+                <h3>Встреча по договорённости</h3>
+                <p>Обсудим вашу задачу и разберём документы.</p>
               </div>
             </article>
             <article>

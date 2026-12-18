@@ -11,7 +11,7 @@ const valid: Property = {
   published: true,
   title: "Квартира",
   kind: "apartment",
-  locality: "Чебоксары",
+  locality: "Тестовый город",
   priceRub: 1,
   areaM2: 1,
   rooms: 1,

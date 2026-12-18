@@ -76,7 +76,6 @@ export function Hero() {
                   priority
                 />
                 <p>{site.profession}</p>
-                <small>{site.locality}</small>
               </div>
             )}
           </div>

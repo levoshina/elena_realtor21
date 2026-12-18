@@ -275,10 +275,6 @@ summary:focus-visible {
 .profile-mark p {
   margin: 15px 0 6px;
 }
-.profile-mark small {
-  color: var(--muted);
-  font-size: 0.75rem;
-}
 .portrait {
   border-radius: 48% 48% 3px 3px;
   width: 100%;

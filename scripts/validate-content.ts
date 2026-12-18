@@ -108,7 +108,6 @@ export function validateSite(
     "shortName",
     "initials",
     "profession",
-    "locality",
     "title",
     "description",
     "hours",

@@ -4,7 +4,7 @@ export function CoverageMap() {
       <div className="coverage-map-copy">
         <p className="coverage-map-kicker">География работы</p>
         <h3>
-          Лично в Чувашии.
+          Лично и онлайн.
           <br />
           <em>На связи по России.</em>
         </h3>
