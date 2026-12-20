@@ -2881,3 +2881,28 @@ h4 {
     padding-block: 10px;
   }
 }
+
+#analytics-notice {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  z-index: 20;
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: 85vh;
+  overflow: auto;
+  padding: 1rem;
+  background: #faf9f5;
+  color: var(--green);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 6px 24px #253b3426;
+  font-size: 0.9rem;
+  text-align: left;
+}
+#analytics-notice p {
+  margin: 0 0 0.75rem;
+}
+#analytics-notice button {
+  min-width: 0;
+  padding: 0.6rem;
+  margin-right: 0.4rem;
+}
