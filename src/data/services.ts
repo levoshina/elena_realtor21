@@ -3,7 +3,7 @@ import type { ServiceIconName } from "../components/ServiceIcon";
 export const services = [
   {
     id: "purchase" as const,
-    title: "Покупка/Продажа недвижимости",
+    title: "Покупка и продажа недвижимости",
     subtitle: "Помогаю купить или продать недвижимость",
     text: [
       "Подбор новостроек по всей России.",

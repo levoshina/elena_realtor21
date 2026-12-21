@@ -27,7 +27,7 @@ test("all information stays on one page during section navigation", async ({
     "материнского капитала",
   );
   for (const [name, target] of [
-    ["Покупка/Продажа недвижимости", "purchase"],
+    ["Покупка и продажа недвижимости", "purchase"],
     ["Одобрение ипотеки", "mortgage"],
     ["Страхование", "insurance"],
     ["Контакты", "contacts"],
@@ -74,7 +74,7 @@ test("content, anchors and contacts", async ({ page }) => {
   ).toHaveText([
     "Как я работаю",
     "Стоимость услуг",
-    "Покупка/Продажа недвижимости",
+    "Покупка и продажа недвижимости",
     "Одобрение ипотеки",
     "Страхование",
   ]);

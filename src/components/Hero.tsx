@@ -23,7 +23,7 @@ export function Hero() {
               </h1>
             </div>
             <p className="hero-experience">
-              <strong>Более 20 лет</strong> работаю со сделками с недвижимостью.
+              <strong>Более 20 лет</strong> работаю в сфере недвижимости.
             </p>
           </div>
           <div className="hero-contact-card">
@@ -32,7 +32,7 @@ export function Hero() {
                 Помогу продать или купить квартиру или дом.
               </p>
               <p className="hero-callout">
-                <strong>Первая консультация бесплатно.</strong>
+                <strong>Первая консультация бесплатна.</strong>
               </p>
             </div>
             <ContactLinks showPhone showMessengerLabel={false} />
