@@ -29,8 +29,6 @@ jobs:
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           PAGES_SITE_URL: https://elena-realtor.ru/
-          VITE_METRIKA_ID: "115227847"
-          VITE_GA4_ID: "G-QRMPGQSKSY"
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: dist
