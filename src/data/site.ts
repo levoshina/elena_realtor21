@@ -19,7 +19,7 @@ export const site = {
     { name: "Telegram", url: "https://t.me/Elena_rieltor21" },
     { name: "VK", url: "https://vk.ru/elena30091981" },
   ] as { name: string; url: string }[],
-  origin: "https://levoshina.github.io/elena_realtor21",
+  origin: "https://elena-realtor.ru",
   approved: true,
   directContactsApproved: true,
   hours: "Звонки с 10:00 до 20:00 по московскому времени",
