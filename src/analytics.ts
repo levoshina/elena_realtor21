@@ -91,5 +91,4 @@ export function setupAnalytics() {
     saved = null;
   }
   if (saved === "yes") enable();
-  else if (saved !== "no") notice.hidden = false;
 }
