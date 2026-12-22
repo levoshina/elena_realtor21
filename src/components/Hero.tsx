@@ -16,12 +16,10 @@ export function Hero() {
       <div className="hero container">
         <div className="hero-copy">
           <div className="hero-headline">
-            <div className="hero-introduction">
-              <p className="intro-label">Частный риелтор</p>
-              <h1 id="hero-title" className="intro-name">
-                {site.shortName}
-              </h1>
-            </div>
+            <h1 id="hero-title" className="hero-introduction">
+              <span className="intro-label">{site.profession}</span>{" "}
+              <span className="intro-name">{site.shortName}</span>
+            </h1>
             <p className="hero-experience">
               <strong>Более 20 лет</strong> работаю в сфере недвижимости.
             </p>

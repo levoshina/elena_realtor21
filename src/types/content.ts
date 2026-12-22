@@ -2,7 +2,7 @@ export interface PropertyImage {
   src: string;
   alt: string;
   srcSet?: string;
-  sources?: { type: string; srcSet: string }[];
+  sources?: { type: string; srcSet: string; media?: string }[];
   width: number;
   height: number;
 }

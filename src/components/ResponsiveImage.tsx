@@ -15,10 +15,11 @@ export function ResponsiveImage({
     <picture>
       {image.sources?.map((source) => (
         <source
-          key={source.type}
+          key={source.media ?? source.type}
+          media={source.media}
           type={source.type}
           srcSet={source.srcSet}
-          sizes={sizes}
+          sizes={source.media ? "100vw" : sizes}
         />
       ))}
       <img

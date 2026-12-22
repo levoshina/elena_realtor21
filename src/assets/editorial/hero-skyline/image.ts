@@ -1,4 +1,5 @@
 // Generated illustration of Russian residential real estate.
+import mobile from "./mobile.avif";
 import jpeg480 from "./480.jpg";
 import jpeg800 from "./800.jpg";
 import jpeg1200 from "./1200.jpg";
@@ -17,6 +18,11 @@ export default {
     ", ",
   ),
   sources: [
+    {
+      type: "image/avif",
+      media: "(max-width: 700px) and (max-aspect-ratio: 2/3)",
+      srcSet: mobile + " 600w",
+    },
     {
       type: "image/avif",
       srcSet: [avif480 + " 480w", avif800 + " 800w", avif1200 + " 1200w"].join(

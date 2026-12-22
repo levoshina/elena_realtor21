@@ -1,3 +1,4 @@
+import { faq } from "./faq.ts";
 import { site } from "./site.ts";
 
 export function getSiteUrl(value: string) {
@@ -43,6 +44,23 @@ export function getStructuredData(url: URL | undefined) {
             },
             person,
             {
+              "@type": "RealEstateAgent",
+              "@id": `${url.href}#agent`,
+              name: `${site.profession} ${site.name}`,
+              url: url.href,
+              description: site.description,
+              areaServed: { "@type": "Country", name: "Россия" },
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "Консультация",
+                availableLanguage: "ru",
+                ...(site.approved ? { telephone: site.phone } : {}),
+              },
+              ...(site.approved
+                ? { telephone: site.phone, email: site.email }
+                : {}),
+            },
+            {
               "@type": "WebPage",
               "@id": url.href,
               url: url.href,
@@ -51,6 +69,18 @@ export function getStructuredData(url: URL | undefined) {
               inLanguage: "ru",
               isPartOf: { "@id": `${url.href}#website` },
               about: { "@id": personId },
+              mainEntity: { "@id": `${url.href}#agent` },
+              hasPart: {
+                "@type": "WebPageElement",
+                "@id": `${url.href}#faq`,
+                name: "Частые вопросы",
+                mainEntity: faq.map(({ id, question, answer }) => ({
+                  "@type": "Question",
+                  "@id": `${url.href}#faq-${id}`,
+                  name: question,
+                  acceptedAnswer: { "@type": "Answer", text: answer },
+                })),
+              },
             },
           ],
         }

@@ -4,6 +4,7 @@ import { WorkProcess } from "./components/WorkProcess";
 import { Pricing } from "./components/Pricing";
 import { Services } from "./components/Services";
 import { Contacts } from "./components/Contacts";
+import { Faq } from "./components/Faq";
 import { Footer } from "./components/Footer";
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <WorkProcess />
         <Pricing />
         <Services />
+        <Faq />
         <Contacts />
       </main>
       <Footer />

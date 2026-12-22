@@ -34,3 +34,24 @@ jobs:
           path: dist
       - uses: actions/deploy-pages@v5.0.1
         id: deployment
+      - name: Notify Yandex via IndexNow
+        env:
+          SITE: https://elena-realtor.ru/
+          KEY: 55a716d766899818334251378ac5c16b
+        run: |
+          # Only notify after the new public page and verification file are live.
+          test -f dist/sitemap.xml || exit 0
+          for attempt in {1..12}; do
+            if curl -fsS --max-time 10 "${SITE}?deploy=${GITHUB_SHA}" | cmp -s - dist/index.html &&
+               curl -fsS --max-time 10 "${SITE}${KEY}.txt" | cmp -s - "dist/${KEY}.txt"; then
+              status=$(curl -fsS --retry 3 --max-time 20 --get https://yandex.com/indexnow \
+                --data-urlencode "url=$SITE" --data-urlencode "key=$KEY" \
+                --output /dev/null --write-out '%{http_code}')
+              echo "IndexNow: HTTP $status"
+              [[ "$status" == 200 || "$status" == 202 ]] || exit 1
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Published content did not match the deployment" >&2
+          exit 1

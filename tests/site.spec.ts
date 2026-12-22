@@ -172,12 +172,29 @@ test("services and contacts are present in the HTML without JavaScript", async (
   const page = await context.newPage();
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    site.shortName,
+    `${site.profession} ${site.shortName}`,
   );
   await expect(page.locator(".hero .intro-label")).toHaveText(
     "Частный риелтор",
   );
   await expect(page.locator("#process li")).toHaveCount(6);
+  const remote = page.locator("#faq-remote");
+  await remote.locator("summary").click();
+  await expect(remote.locator("p")).toBeVisible();
+  await expect(remote).toContainText("по всей России");
+  if (site.approved) {
+    const data = await page
+      .locator('script[type="application/ld+json"]')
+      .textContent();
+    const graph = JSON.parse(data!)["@graph"] as Array<Record<string, unknown>>;
+    expect(graph).toContainEqual(
+      expect.objectContaining({
+        "@type": "RealEstateAgent",
+        telephone: site.phone,
+        areaServed: { "@type": "Country", name: "Россия" },
+      }),
+    );
+  }
   await expect(page.locator("#purchase")).toContainText("Продажа недвижимости");
   await expect(page.locator("#mortgage")).toContainText("решение об одобрении");
   await expect(

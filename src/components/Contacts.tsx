@@ -19,7 +19,8 @@ export function Contacts() {
             <em>Свяжитесь со мной</em>
           </h2>
           <p className="contacts-lead">
-            Позвоните или напишите в удобном мессенджере. Обсудим ваш вопрос.
+            Работаю с клиентами по всей России. Позвоните или напишите в
+            мессенджере — обсудим, какие этапы сделки можно пройти дистанционно.
           </p>
           <div className="consultation-note">
             <span className="consultation-icon">
