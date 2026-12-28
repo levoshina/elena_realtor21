@@ -32,8 +32,8 @@ export default defineConfig(({ command, isSsrBuild }) => {
       "Путь публичного URL должен совпадать с базовым путём Vite",
     );
   }
-  const metrika = readFileSync(
-    new URL("./scripts/metrika.js", import.meta.url),
+  const analytics = readFileSync(
+    new URL("./scripts/analytics.js", import.meta.url),
     "utf8",
   ).trim();
   const structuredData = getStructuredData(url);
@@ -48,7 +48,7 @@ export default defineConfig(({ command, isSsrBuild }) => {
         name: "site-metadata",
         transformIndexHtml(html) {
           const metadata = [
-            `<script>${metrika}</script>`,
+            `<script>${analytics}</script>`,
             `<title>${escape(site.title)}</title>`,
             `<meta name="description" content="${escape(site.description)}">`,
             `<meta name="robots" content="${site.approved ? "index, follow" : "noindex, nofollow"}">`,
@@ -71,8 +71,8 @@ export default defineConfig(({ command, isSsrBuild }) => {
           return html.replace("<!--META-->", () => metadata.join("\n    "));
         },
         generateBundle() {
-          const metrikaHash = createHash("sha256")
-            .update(metrika)
+          const analyticsHash = createHash("sha256")
+            .update(analytics)
             .digest("base64");
           const hash = createHash("sha256")
             .update(structuredData)
@@ -80,7 +80,7 @@ export default defineConfig(({ command, isSsrBuild }) => {
           this.emitFile({
             type: "asset",
             fileName: "security.caddy",
-            source: `header Content-Security-Policy "default-src 'self'; script-src 'self' https://mc.yandex.ru 'sha256-${hash}' 'sha256-${metrikaHash}'; style-src 'self'; img-src 'self' https://mc.yandex.ru https://mc.yandex.com; font-src 'self'; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://*.webvisor.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"\n`,
+            source: `header Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://mc.yandex.ru 'sha256-${hash}' 'sha256-${analyticsHash}'; style-src 'self'; img-src 'self' https://*.google-analytics.com https://www.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://*.webvisor.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"\n`,
           });
           const sitemapUrl =
             site.approved && url ? new URL("sitemap.xml", url) : undefined;

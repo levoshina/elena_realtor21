@@ -2,6 +2,9 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { site } from "../src/data/site";
 test.beforeEach(async ({ page }) => {
+  await page.route("https://www.googletagmanager.com/**", (route) =>
+    route.abort(),
+  );
   await page.route("https://mc.yandex.ru/**", (route) => route.abort());
 });
 
@@ -436,6 +439,9 @@ test("mobile opening view shows the realtor, introduction and all contacts", asy
 test("Metrika starts without a banner, respects opt-out and records six contact goals", async ({
   page,
 }) => {
+  const googleTag = page.locator(
+    'script[src="https://www.googletagmanager.com/gtag/js?id=G-HD8HVNEZ4B"]',
+  );
   let loads = 0;
   await page.route(
     "https://mc.yandex.ru/metrika/tag.js?id=115962794",
@@ -450,6 +456,7 @@ test("Metrika starts without a banner, respects opt-out and records six contact 
   await page.goto("/");
   await expect(page.locator("#analytics-choice")).toHaveCount(0);
   await expect.poll(() => loads).toBe(1);
+  await expect(googleTag).toHaveCount(1);
   const calls = await page.evaluate(() => {
     document.addEventListener("click", (e) => {
       if (e.target instanceof Element && e.target.closest("a"))
@@ -486,6 +493,7 @@ test("Metrika starts without a banner, respects opt-out and records six contact 
     await page.reload();
   };
   await loadWithSavedChoice("no");
+  await expect(googleTag).toHaveCount(0);
   expect(await page.evaluate(() => typeof window.ym)).toBe("undefined");
   expect(loads).toBe(1);
   await loadWithSavedChoice("basic");

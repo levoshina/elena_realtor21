@@ -9,6 +9,20 @@
   }
   if (choice === "no") return;
 
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag("js", new Date());
+  window.gtag("config", "G-HD8HVNEZ4B", {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  });
+  const googleTag = document.createElement("script");
+  googleTag.async = true;
+  googleTag.src = "https://www.googletagmanager.com/gtag/js?id=G-HD8HVNEZ4B";
+  document.head.append(googleTag);
+
   window.ym =
     window.ym ||
     function (...args) {

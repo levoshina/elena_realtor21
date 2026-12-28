@@ -20,4 +20,4 @@ npm audit --audit-level=high
 trivy image --scanners vuln --severity HIGH,CRITICAL IMAGE
 ```
 
-Не исключайте новые CVE автоматически. Пароли и токены не хранить в контенте или публичных env. Контейнер использует непривилегированные порты и UID 10001, `cap_drop: ALL`, no-new-privileges и read-only; file capability Caddy удаляется при сборке, иначе бинарник не запускается с пустым набором capabilities. Томам Caddy нужны права UID/GID 10001. CSP разрешает только точные хеши встроенных JSON-LD и загрузчика Метрики, ресурсы своего origin и указанные в vite.config.ts адреса Метрики и Вебвизора.
+Не исключайте новые CVE автоматически. Пароли и токены не хранить в контенте или публичных env. Контейнер использует непривилегированные порты и UID 10001, `cap_drop: ALL`, no-new-privileges и read-only; file capability Caddy удаляется при сборке, иначе бинарник не запускается с пустым набором capabilities. Томам Caddy нужны права UID/GID 10001. CSP разрешает только точные хеши встроенных JSON-LD и загрузчика аналитики, ресурсы своего origin и указанные в vite.config.ts адреса Метрики, Вебвизора и Google Analytics.
