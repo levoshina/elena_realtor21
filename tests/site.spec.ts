@@ -477,18 +477,18 @@ test("Metrika starts without a banner, respects opt-out and records six contact 
       (channel) => [115962794, "reachGoal", "contact_" + channel],
     ),
   ]);
-  const changeMode = async (value: string) => {
-    await page.getByRole("button", { name: "Настройки cookie" }).click();
-    await page.locator("#analytics-mode").selectOption(value);
-    await Promise.all([
-      page.waitForEvent("load"),
-      page.getByRole("button", { name: "Сохранить" }).click(),
-    ]);
+  await expect(page.locator("#cookie-settings")).toHaveCount(0);
+  const loadWithSavedChoice = async (value: string) => {
+    await page.evaluate(
+      (choice) => localStorage.setItem("metrika-consent", choice),
+      value,
+    );
+    await page.reload();
   };
-  await changeMode("no");
+  await loadWithSavedChoice("no");
   expect(await page.evaluate(() => typeof window.ym)).toBe("undefined");
   expect(loads).toBe(1);
-  await changeMode("basic");
+  await loadWithSavedChoice("basic");
   await expect.poll(() => loads).toBe(2);
   expect(await page.evaluate(() => window.ym?.a?.[0][2])).toMatchObject({
     webvisor: false,

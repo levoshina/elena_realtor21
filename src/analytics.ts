@@ -51,30 +51,12 @@ function startMetrika(webvisor: boolean) {
 }
 
 export function setupAnalytics() {
-  const mode = document.querySelector<HTMLSelectElement>("#analytics-mode");
-  const save = document.getElementById("save-analytics");
-  if (!mode || !save) return;
-
+  // Respect preferences saved before the settings panel was removed.
   let choice: string | null;
   try {
     choice = localStorage.getItem(consentKey);
   } catch {
-    document.getElementById("storage-error")!.hidden = false;
     return;
   }
-  mode.value = choice === "basic" || choice === "no" ? choice : "yes";
-  if (choice !== "no") startMetrika(mode.value === "yes");
-
-  save.onclick = () => {
-    try {
-      localStorage.setItem(consentKey, mode.value);
-    } catch {
-      document.getElementById("storage-error")!.hidden = false;
-      return;
-    }
-    location.reload();
-  };
-  window.addEventListener("storage", (event) => {
-    if (event.key === consentKey || event.key === null) location.reload();
-  });
+  if (choice !== "no") startMetrika(choice !== "basic");
 }

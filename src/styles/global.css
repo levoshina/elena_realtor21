@@ -2937,15 +2937,3 @@ h4 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-
-.footer-info select {
-  display: block;
-  width: 100%;
-  margin: 8px 0 16px;
-  padding: 10px;
-  font: inherit;
-  color: var(--green);
-  background: white;
-  border: 1px solid var(--muted);
-  border-radius: 8px;
-}
