@@ -20,7 +20,7 @@ export function Pricing() {
             </p>
             <p className="pricing-commission">
               Средняя комиссия за проведение сделки составляет{" "}
-              <strong>3%</strong> <span>от стоимости недвижимости.</span>
+              <strong>2%</strong> <span>от стоимости недвижимости.</span>
             </p>
           </div>
           <div className="service-scene">
