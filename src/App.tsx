@@ -17,6 +17,23 @@ export default function App() {
       </div>
       <main id="main">
         <Hero />
+        <aside id="analytics-choice" aria-label="Настройки аналитики" hidden>
+          <p>
+            С вашего согласия Яндекс Метрика использует cookie и записывает
+            действия на сайте через Вебвизор.{" "}
+            <button type="button" popoverTarget="privacy">
+              Подробнее
+            </button>
+          </p>
+          <div>
+            <button type="button" data-consent="no">
+              Отказаться
+            </button>
+            <button type="button" data-consent="yes">
+              Согласиться
+            </button>
+          </div>
+        </aside>
         <WorkProcess />
         <Pricing />
         <Services />

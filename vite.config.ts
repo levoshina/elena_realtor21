@@ -71,7 +71,7 @@ export default defineConfig(({ command, isSsrBuild }) => {
           this.emitFile({
             type: "asset",
             fileName: "security.caddy",
-            source: `header Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-${hash}'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"\n`,
+            source: `header Content-Security-Policy "default-src 'self'; script-src 'self' https://mc.yandex.ru 'sha256-${hash}'; style-src 'self'; img-src 'self' https://mc.yandex.ru https://mc.yandex.com; font-src 'self'; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://*.webvisor.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"\n`,
           });
           const sitemapUrl =
             site.approved && url ? new URL("sitemap.xml", url) : undefined;

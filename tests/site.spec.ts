@@ -428,3 +428,59 @@ test("mobile opening view shows the realtor, introduction and all contacts", asy
     }
   }
 });
+
+test("Metrika respects consent and records each contact channel once", async ({
+  page,
+}) => {
+  let loads = 0;
+  await page.route(
+    "https://mc.yandex.ru/metrika/tag.js?id=115962794",
+    (route) => {
+      loads++;
+      return route.fulfill({
+        contentType: "application/javascript",
+        body: "/* keep the Metrika queue for assertions */",
+      });
+    },
+  );
+  await page.goto("/");
+  const refuse = page.getByRole("button", { name: "Отказаться" });
+  const settings = page.getByRole("button", { name: "Настройки cookie" });
+  await refuse.click();
+  await page.reload();
+  await expect(refuse).toBeHidden();
+  expect(loads).toBe(0);
+  await settings.click();
+  await page.getByRole("button", { name: "Согласиться" }).click();
+  await expect.poll(() => loads).toBe(1);
+  const calls = await page.evaluate(() => {
+    document.addEventListener("click", (e) => e.preventDefault());
+    for (const selector of [
+      'a[href^="tel:"]',
+      'a[href^="mailto:"]',
+      'a[href^="https://wa.me"] svg',
+      'a[href^="https://t.me"] svg',
+      'a[href^="https://max.ru"] svg',
+      'a[href^="https://vk.ru"] svg',
+    ]) {
+      document
+        .querySelector(selector)!
+        .dispatchEvent(
+          new MouseEvent("click", { bubbles: true, cancelable: true }),
+        );
+    }
+    return window.ym?.a;
+  });
+  expect(calls).toEqual([
+    [115962794, "init", expect.objectContaining({ webvisor: true })],
+    ...["phone", "email", "whatsapp", "telegram", "max", "vk"].map(
+      (channel) => [115962794, "reachGoal", "contact_" + channel],
+    ),
+  ]);
+  await page.reload();
+  await expect.poll(() => loads).toBe(2);
+  await settings.click();
+  await Promise.all([page.waitForEvent("load"), refuse.click()]);
+  expect(await page.evaluate(() => typeof window.ym)).toBe("undefined");
+  expect(loads).toBe(2);
+});
