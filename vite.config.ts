@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { getSiteUrl, getStructuredData } from "./src/data/metadata.ts";
 import { defineConfig } from "vite";
@@ -31,6 +32,10 @@ export default defineConfig(({ command, isSsrBuild }) => {
       "Путь публичного URL должен совпадать с базовым путём Vite",
     );
   }
+  const metrika = readFileSync(
+    new URL("./scripts/metrika.js", import.meta.url),
+    "utf8",
+  ).trim();
   const structuredData = getStructuredData(url);
   const imageUrl = url && new URL("og-image.jpg", url).href;
 
@@ -43,6 +48,7 @@ export default defineConfig(({ command, isSsrBuild }) => {
         name: "site-metadata",
         transformIndexHtml(html) {
           const metadata = [
+            `<script>${metrika}</script>`,
             `<title>${escape(site.title)}</title>`,
             `<meta name="description" content="${escape(site.description)}">`,
             `<meta name="robots" content="${site.approved ? "index, follow" : "noindex, nofollow"}">`,
@@ -65,13 +71,16 @@ export default defineConfig(({ command, isSsrBuild }) => {
           return html.replace("<!--META-->", () => metadata.join("\n    "));
         },
         generateBundle() {
+          const metrikaHash = createHash("sha256")
+            .update(metrika)
+            .digest("base64");
           const hash = createHash("sha256")
             .update(structuredData)
             .digest("base64");
           this.emitFile({
             type: "asset",
             fileName: "security.caddy",
-            source: `header Content-Security-Policy "default-src 'self'; script-src 'self' https://mc.yandex.ru 'sha256-${hash}'; style-src 'self'; img-src 'self' https://mc.yandex.ru https://mc.yandex.com; font-src 'self'; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://*.webvisor.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"\n`,
+            source: `header Content-Security-Policy "default-src 'self'; script-src 'self' https://mc.yandex.ru 'sha256-${hash}' 'sha256-${metrikaHash}'; style-src 'self'; img-src 'self' https://mc.yandex.ru https://mc.yandex.com; font-src 'self'; connect-src 'self' https://mc.yandex.ru https://mc.yandex.com https://*.webvisor.org; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"\n`,
           });
           const sitemapUrl =
             site.approved && url ? new URL("sitemap.xml", url) : undefined;
