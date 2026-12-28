@@ -13,13 +13,13 @@ declare global {
   }
 }
 
-function startMetrika() {
+function startMetrika(webvisor: boolean) {
   const queue: Ym = (...args) => (queue.a ??= []).push(args);
   queue.l = Date.now();
   window.ym ??= queue;
   window.ym(counter, "init", {
     ssr: true,
-    webvisor: true,
+    webvisor,
     clickmap: true,
     referrer: document.referrer,
     url: location.href,
@@ -51,41 +51,29 @@ function startMetrika() {
 }
 
 export function setupAnalytics() {
-  const banner = document.getElementById("analytics-choice");
-  const settings = document.getElementById("cookie-settings");
-  if (!banner || !settings) return;
+  const mode = document.querySelector<HTMLSelectElement>("#analytics-mode");
+  const save = document.getElementById("save-analytics");
+  if (!mode || !save) return;
 
-  let choice: string | null = null;
+  let choice: string | null;
   try {
     choice = localStorage.getItem(consentKey);
   } catch {
-    // The browser may block storage. In that case consent lasts for this page only.
+    document.getElementById("storage-error")!.hidden = false;
+    return;
   }
-  settings.hidden = false;
-  banner.hidden = choice === "yes" || choice === "no";
-  if (choice === "yes") startMetrika();
+  mode.value = choice === "basic" || choice === "no" ? choice : "yes";
+  if (choice !== "no") startMetrika(mode.value === "yes");
 
-  settings.onclick = () => {
-    banner.hidden = false;
-    banner.querySelector("button")?.focus();
+  save.onclick = () => {
+    try {
+      localStorage.setItem(consentKey, mode.value);
+    } catch {
+      document.getElementById("storage-error")!.hidden = false;
+      return;
+    }
+    location.reload();
   };
-  for (const button of banner.querySelectorAll<HTMLButtonElement>(
-    "[data-consent]",
-  )) {
-    button.onclick = () => {
-      const next = button.dataset.consent!;
-      banner.hidden = true;
-      try {
-        localStorage.setItem(consentKey, next);
-      } catch {
-        // Keep the choice in memory.
-      }
-      if (choice === next) return;
-      choice = next;
-      if (next === "yes") startMetrika();
-      else if (window.ym) location.reload();
-    };
-  }
   window.addEventListener("storage", (event) => {
     if (event.key === consentKey || event.key === null) location.reload();
   });

@@ -1,6 +1,10 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { site } from "../src/data/site";
+test.beforeEach(async ({ page }) => {
+  await page.route("https://mc.yandex.ru/**", (route) => route.abort());
+});
+
 test("all information stays on one page during section navigation", async ({
   page,
 }) => {
@@ -429,7 +433,7 @@ test("mobile opening view shows the realtor, introduction and all contacts", asy
   }
 });
 
-test("Metrika respects consent and records each contact channel once", async ({
+test("Metrika starts without a banner, respects opt-out and records six contact goals", async ({
   page,
 }) => {
   let loads = 0;
@@ -444,17 +448,13 @@ test("Metrika respects consent and records each contact channel once", async ({
     },
   );
   await page.goto("/");
-  const refuse = page.getByRole("button", { name: "Отказаться" });
-  const settings = page.getByRole("button", { name: "Настройки cookie" });
-  await refuse.click();
-  await page.reload();
-  await expect(refuse).toBeHidden();
-  expect(loads).toBe(0);
-  await settings.click();
-  await page.getByRole("button", { name: "Согласиться" }).click();
+  await expect(page.locator("#analytics-choice")).toHaveCount(0);
   await expect.poll(() => loads).toBe(1);
   const calls = await page.evaluate(() => {
-    document.addEventListener("click", (e) => e.preventDefault());
+    document.addEventListener("click", (e) => {
+      if (e.target instanceof Element && e.target.closest("a"))
+        e.preventDefault();
+    });
     for (const selector of [
       'a[href^="tel:"]',
       'a[href^="mailto:"]',
@@ -477,10 +477,20 @@ test("Metrika respects consent and records each contact channel once", async ({
       (channel) => [115962794, "reachGoal", "contact_" + channel],
     ),
   ]);
-  await page.reload();
-  await expect.poll(() => loads).toBe(2);
-  await settings.click();
-  await Promise.all([page.waitForEvent("load"), refuse.click()]);
+  const changeMode = async (value: string) => {
+    await page.getByRole("button", { name: "Настройки cookie" }).click();
+    await page.locator("#analytics-mode").selectOption(value);
+    await Promise.all([
+      page.waitForEvent("load"),
+      page.getByRole("button", { name: "Сохранить" }).click(),
+    ]);
+  };
+  await changeMode("no");
   expect(await page.evaluate(() => typeof window.ym)).toBe("undefined");
-  expect(loads).toBe(2);
+  expect(loads).toBe(1);
+  await changeMode("basic");
+  await expect.poll(() => loads).toBe(2);
+  expect(await page.evaluate(() => window.ym?.a?.[0][2])).toMatchObject({
+    webvisor: false,
+  });
 });
