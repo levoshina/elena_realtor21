@@ -14,13 +14,13 @@
     window.dataLayer.push(arguments);
   };
   window.gtag("js", new Date());
-  window.gtag("config", "G-HD8HVNEZ4B", {
+  window.gtag("config", "G-FFQZB4SNLQ", {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   });
   const googleTag = document.createElement("script");
   googleTag.async = true;
-  googleTag.src = "https://www.googletagmanager.com/gtag/js?id=G-HD8HVNEZ4B";
+  googleTag.src = "https://www.googletagmanager.com/gtag/js?id=G-FFQZB4SNLQ";
   document.head.append(googleTag);
 
   window.ym =

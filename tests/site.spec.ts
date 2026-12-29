@@ -440,7 +440,7 @@ test("Metrika starts without a banner, respects opt-out and records six contact 
   page,
 }) => {
   const googleTag = page.locator(
-    'script[src="https://www.googletagmanager.com/gtag/js?id=G-HD8HVNEZ4B"]',
+    'script[src="https://www.googletagmanager.com/gtag/js?id=G-FFQZB4SNLQ"]',
   );
   let loads = 0;
   await page.route(
